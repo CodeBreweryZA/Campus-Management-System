@@ -8,24 +8,26 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f0f2f5; color: #1e293b; }
-        .header { background: linear-gradient(135deg, #1e3a5f, #2563eb); color: white; padding: 30px; text-align: center; }
-        .header h1 { font-size: 1.8rem; margin-bottom: 5px; }
-        .header p { opacity: 0.9; font-size: 0.95rem; }
+        .header { background: linear-gradient(135deg, #1e3a5f, #2563eb); color: white; padding: 25px 30px; text-align: center; position: relative; }
+        .header h1 { font-size: 1.6rem; }
+        .header p { opacity: 0.9; font-size: 0.85rem; margin-top: 3px; }
+        .header .status-bar { position: absolute; bottom: 8px; right: 15px; font-size: 0.7rem; opacity: 0.7; }
+        .header .status-bar i { margin-right: 4px; }
         .tabs { display: flex; background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 10; }
-        .tab { flex: 1; padding: 15px; text-align: center; cursor: pointer; border-bottom: 3px solid transparent; color: #64748b; font-weight: 500; transition: all 0.2s; }
+        .tab { flex: 1; padding: 14px; text-align: center; cursor: pointer; border-bottom: 3px solid transparent; color: #64748b; font-weight: 500; transition: all 0.2s; }
         .tab:hover { color: #2563eb; background: #f8fafc; }
         .tab.active { color: #2563eb; border-bottom-color: #2563eb; background: #eff6ff; }
         .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
         .module { display: none; }
         .module.active { display: block; }
         .card { background: white; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
-        .card h2 { color: #1e293b; margin-bottom: 15px; font-size: 1.3rem; display: flex; align-items: center; gap: 8px; }
+        .card h2 { color: #1e293b; margin-bottom: 15px; font-size: 1.2rem; display: flex; align-items: center; gap: 8px; }
         .card h2 i { color: #2563eb; }
         .form-group { margin-bottom: 12px; }
-        .form-group label { display: block; margin-bottom: 4px; color: #475569; font-size: 0.9rem; font-weight: 500; }
-        .form-group input, .form-group select { width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; }
+        .form-group label { display: block; margin-bottom: 4px; color: #475569; font-size: 0.85rem; font-weight: 500; }
+        .form-group input, .form-group select { width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.9rem; }
         .form-group input:focus, .form-group select:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
-        .btn { padding: 8px 16px; border: none; border-radius: 6px; cursor: pointer; font-size: 0.9rem; font-weight: 500; transition: all 0.2s; }
+        .btn { padding: 8px 16px; border: none; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 500; transition: all 0.2s; display: inline-flex; align-items: center; gap: 5px; }
         .btn-primary { background: #2563eb; color: white; }
         .btn-primary:hover { background: #1d4ed8; }
         .btn-success { background: #10b981; color: white; }
@@ -34,35 +36,36 @@
         .btn-warning:hover { background: #d97706; }
         .btn-danger { background: #ef4444; color: white; }
         .btn-danger:hover { background: #dc2626; }
-        .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+        .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
         .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
         .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; }
         .stat-card { background: #f8fafc; border-radius: 8px; padding: 15px; text-align: center; }
-        .stat-card .value { font-size: 1.8rem; font-weight: 700; color: #2563eb; }
-        .stat-card .label { font-size: 0.85rem; color: #64748b; margin-top: 5px; }
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-        th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 0.9rem; }
-        th { background: #f8fafc; color: #475569; font-weight: 600; }
+        .stat-card .value { font-size: 1.6rem; font-weight: 700; color: #2563eb; }
+        .stat-card .label { font-size: 0.8rem; color: #64748b; margin-top: 3px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+        th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 0.85rem; }
+        th { background: #f8fafc; color: #475569; font-weight: 600; position: sticky; top: 0; }
         tr:hover { background: #f8fafc; }
-        .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; }
+        .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 0.72rem; font-weight: 600; }
         .badge-success { background: #d1fae5; color: #065f46; }
         .badge-warning { background: #fef3c7; color: #92400e; }
         .badge-danger { background: #fee2e2; color: #991b1b; }
         .badge-info { background: #dbeafe; color: #1e40af; }
-        .alert { padding: 12px; border-radius: 6px; margin: 10px 0; font-size: 0.9rem; }
+        .alert { padding: 10px 14px; border-radius: 6px; margin: 8px 0; font-size: 0.85rem; }
         .alert-success { background: #d1fae5; color: #065f46; border-left: 4px solid #10b981; }
         .alert-error { background: #fee2e2; color: #991b1b; border-left: 4px solid #ef4444; }
         .alert-info { background: #dbeafe; color: #1e40af; border-left: 4px solid #2563eb; }
-        .hidden { display: none; }
-        .msg-area { min-height: 40px; }
-        .flex { display: flex; gap: 10px; flex-wrap: wrap; }
-        @media (max-width: 700px) { .grid, .grid-3 { grid-template-columns: 1fr; } }
+        .msg-area { min-height: 36px; }
+        .flex { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: flex-end; margin-bottom: 10px; }
+        @media (max-width: 700px) { .grid, .grid-3 { grid-template-columns: 1fr; } .header .status-bar { position: static; margin-top: 8px; } }
     </style>
 </head>
 <body>
     <div class="header">
-        <h1><i class="fas fa-university"></i> Campus Management System v1.0</h1>
-        <p>Private Higher Education Institution â€” Integrated Modules: Parking, Library & Performance</p>
+        <h1><i class="fas fa-university"></i> Campus Management System</h1>
+        <p>Parking Permits &bull; Library &bull; Student Performance</p>
+        <div class="status-bar"><i class="fas fa-circle" style="color:#10b981;font-size:0.5rem;vertical-align:middle;"></i> <span id="lastSaved">Auto-save enabled</span></div>
     </div>
 
     <div class="tabs" id="mainTabs">
@@ -75,24 +78,28 @@
     <div class="container">
         <div id="module-menu" class="module active">
             <div class="card" style="text-align:center;padding:40px;">
-                <h2 style="justify-content:center;"><i class="fas fa-home"></i> Welcome to Campus Management System</h2>
-                <p style="color:#64748b;margin-bottom:25px;">Select a module below to begin:</p>
+                <h2 style="justify-content:center;"><i class="fas fa-home"></i> Dashboard</h2>
+                <p style="color:#64748b;margin-bottom:25px;">Select a module to manage:</p>
                 <div class="grid-3">
                     <div class="stat-card" onclick="switchModule('parking')" style="cursor:pointer;">
                         <div class="value"><i class="fas fa-car"></i></div>
                         <div class="label" style="font-size:1rem;font-weight:600;color:#1e293b;">Parking Permits</div>
-                        <div class="label">Issue & manage parking permits</div>
+                        <div class="label">Issue & manage permits</div>
                     </div>
                     <div class="stat-card" onclick="switchModule('library')" style="cursor:pointer;">
                         <div class="value"><i class="fas fa-book"></i></div>
                         <div class="label" style="font-size:1rem;font-weight:600;color:#1e293b;">Library</div>
-                        <div class="label">Borrow/return books & fines</div>
+                        <div class="label">Borrow/return & fines</div>
                     </div>
                     <div class="stat-card" onclick="switchModule('performance')" style="cursor:pointer;">
                         <div class="value"><i class="fas fa-chart-bar"></i></div>
                         <div class="label" style="font-size:1rem;font-weight:600;color:#1e293b;">Performance</div>
-                        <div class="label">Student marks & analytics</div>
+                        <div class="label">Marks & analytics</div>
                     </div>
+                </div>
+                <div class="flex" style="justify-content:center;margin-top:25px;">
+                    <button class="btn btn-warning btn-sm" onclick="exportAllCSV()"><i class="fas fa-file-csv"></i> Export All Data</button>
+                    <button class="btn btn-danger btn-sm" onclick="resetAllData()"><i class="fas fa-trash"></i> Reset All</button>
                 </div>
             </div>
         </div>
@@ -103,85 +110,63 @@
                 <div class="msg-area" id="parkingMsg"></div>
                 <div class="grid">
                     <div>
-                        <h3 style="color:#475569;margin-bottom:10px;font-size:1rem;"><i class="fas fa-plus-circle"></i> Issue Permit</h3>
+                        <h3 style="color:#475569;margin-bottom:10px;font-size:0.95rem;"><i class="fas fa-plus-circle"></i> Issue Permit</h3>
                         <div class="form-group"><label>Applicant Name</label><input type="text" id="parkName" placeholder="Full name"></div>
                         <div class="form-group"><label>Age</label><input type="number" id="parkAge" placeholder="Must be 18+" min="18" max="120"></div>
                         <div class="form-group"><label>Permit Type</label>
-                            <select id="parkType"><option value="Student">Student â€” R450</option><option value="Staff">Staff â€” R750</option><option value="Visitor">Visitor â€” R100</option>
-                        </select></div>
+                            <select id="parkType"><option value="Student">Student &mdash; R450</option><option value="Staff">Staff &mdash; R750</option><option value="Visitor">Visitor &mdash; R100</option></select>
+                        </div>
                         <button class="btn btn-primary" onclick="issuePermit()"><i class="fas fa-ticket-alt"></i> Issue Permit</button>
                     </div>
                     <div>
-                        <h3 style="color:#475569;margin-bottom:10px;font-size:1rem;"><i class="fas fa-chart-simple"></i> Summary</h3>
-                        <div class="stat-card"><div class="value" id="parkTotal">0</div><div class="label">Permits Issued / 100</div></div>
+                        <h3 style="color:#475569;margin-bottom:10px;font-size:0.95rem;"><i class="fas fa-chart-simple"></i> Summary</h3>
+                        <div class="stat-card"><div class="value" id="parkTotal">0 / 100</div><div class="label">Permits Issued</div></div>
                         <div class="stat-card"><div class="value" id="parkRevenue">R0.00</div><div class="label">Total Revenue</div></div>
                     </div>
                 </div>
             </div>
             <div class="card">
-                <h3 style="color:#475569;margin-bottom:10px;font-size:1rem;"><i class="fas fa-table"></i> Permit History</h3>
+                <div class="toolbar"><h3 style="font-size:0.95rem;"><i class="fas fa-table"></i> Permit History</h3><button class="btn btn-warning btn-sm" onclick="exportParkingCSV()"><i class="fas fa-file-csv"></i> CSV</button><button class="btn btn-danger btn-sm" onclick="resetParking()"><i class="fas fa-trash"></i> Reset</button></div>
                 <div id="parkingTable"><p style="color:#94a3b8;">No permits issued yet.</p></div>
-                <button class="btn btn-danger btn-sm" onclick="resetParking()" style="margin-top:10px;"><i class="fas fa-trash"></i> Reset All Data</button>
             </div>
         </div>
 
         <div id="module-library" class="module">
             <div class="card">
-                <h2><i class="fas fa-book"></i> Library Management System</h2>
+                <h2><i class="fas fa-book"></i> Library Management</h2>
                 <div class="msg-area" id="libraryMsg"></div>
                 <div class="grid">
                     <div>
-                        <h3 style="color:#475569;margin-bottom:10px;font-size:1rem;"><i class="fas fa-exchange-alt"></i> Borrow / Return</h3>
-                        <div class="form-group"><label>User ID</label>
-                            <select id="libUser"><option value="U001">U001 â€” John Doe</option><option value="U002">U002 â€” Jane Smith</option><option value="U003">U003 â€” Bob Johnson</option>
-                        </select></div>
-                        <div class="form-group"><label>Book ID</label>
-                            <select id="libBook">
-                                <option value="B001">B001 â€” PHP Programming (Textbook)</option>
-                                <option value="B002">B002 â€” Data Structures (Textbook)</option>
-                                <option value="B003">B003 â€” IEEE Journal (Journal)</option>
-                                <option value="B004">B004 â€” ACM Computing (Journal)</option>
-                                <option value="B005">B005 â€” Encyclopedia (Reference)</option>
-                                <option value="B006">B006 â€” Dictionary (Reference)</option>
-                        </select></div>
-                        <div class="form-group"><label>Date (YYYY-MM-DD)</label><input type="date" id="libDate"></div>
-                        <div class="flex">
-                            <button class="btn btn-success" onclick="borrowBook()"><i class="fas fa-bookmark"></i> Borrow</button>
-                            <button class="btn btn-warning" onclick="returnBook()"><i class="fas fa-undo"></i> Return</button>
-                        </div>
+                        <h3 style="color:#475569;margin-bottom:10px;font-size:0.95rem;"><i class="fas fa-exchange-alt"></i> Borrow / Return</h3>
+                        <div class="form-group"><label>User</label><select id="libUser"><option value="U001">John Doe</option><option value="U002">Jane Smith</option><option value="U003">Bob Johnson</option></select></div>
+                        <div class="form-group"><label>Book</label><select id="libBook"><option value="B001">PHP Programming (Textbook)</option><option value="B002">Data Structures (Textbook)</option><option value="B003">IEEE Journal (Journal)</option><option value="B004">ACM Computing (Journal)</option><option value="B005">Encyclopedia (Reference)</option><option value="B006">Dictionary (Reference)</option></select></div>
+                        <div class="form-group"><label>Date</label><input type="date" id="libDate"></div>
+                        <div class="flex"><button class="btn btn-success" onclick="borrowBook()"><i class="fas fa-bookmark"></i> Borrow</button><button class="btn btn-warning" onclick="returnBook()"><i class="fas fa-undo"></i> Return</button></div>
                     </div>
                     <div>
-                        <h3 style="color:#475569;margin-bottom:10px;font-size:1rem;"><i class="fas fa-user"></i> User Summary</h3>
-                        <div class="form-group"><label>User ID</label>
-                            <select id="libUserSummary">
-                                <option value="U001">U001 â€” John Doe</option>
-                                <option value="U002">U002 â€” Jane Smith</option>
-                                <option value="U003">U003 â€” Bob Johnson</option>
-                        </select></div>
-                        <button class="btn btn-primary btn-sm" onclick="showUserSummary()"><i class="fas fa-eye"></i> View Summary</button>
+                        <h3 style="color:#475569;margin-bottom:10px;font-size:0.95rem;"><i class="fas fa-user"></i> User Lookup</h3>
+                        <div class="form-group"><label>User</label><select id="libUserSummary"><option value="U001">John Doe</option><option value="U002">Jane Smith</option><option value="U003">Bob Johnson</option></select></div>
+                        <button class="btn btn-primary btn-sm" onclick="showUserSummary()"><i class="fas fa-eye"></i> View</button>
                         <div id="userSummary"></div>
                     </div>
                 </div>
             </div>
             <div class="card">
-                <div class="grid">
-                    <div><h3 style="color:#475569;margin-bottom:10px;font-size:1rem;"><i class="fas fa-layer-group"></i> All Books</h3><div id="libraryBooks"></div></div>
-                    <div><h3 style="color:#475569;margin-bottom:10px;font-size:1rem;"><i class="fas fa-users"></i> All Users</h3><div id="libraryUsers"></div></div>
-                </div>
-                <button class="btn btn-danger btn-sm" onclick="resetLibrary()" style="margin-top:10px;"><i class="fas fa-trash"></i> Reset All Data</button>
+                <div class="toolbar"><h3 style="font-size:0.95rem;"><i class="fas fa-layer-group"></i> Books & Users</h3><button class="btn btn-warning btn-sm" onclick="exportLibraryCSV()"><i class="fas fa-file-csv"></i> CSV</button><button class="btn btn-danger btn-sm" onclick="resetLibrary()"><i class="fas fa-trash"></i> Reset</button></div>
+                <div class="grid"><div id="libraryBooks"></div><div id="libraryUsers"></div></div>
             </div>
         </div>
 
         <div id="module-performance" class="module">
             <div class="card">
-                <h2><i class="fas fa-chart-bar"></i> Student Performance Analytics</h2>
+                <h2><i class="fas fa-chart-bar"></i> Student Performance</h2>
                 <div class="msg-area" id="perfMsg"></div>
                 <div class="grid">
                     <div>
-                        <h3 style="color:#475569;margin-bottom:10px;font-size:1rem;"><i class="fas fa-user-plus"></i> Add New Student</h3>
-                        <div class="form-group"><label>Student Name</label><input type="text" id="perfName" placeholder="Full name"></div>
-                        <p style="font-size:0.85rem;color:#64748b;margin-bottom:8px;">Enter 6 marks (0-100):</p>
-                        <div class="grid-3" style="gap:8px;" id="perfMarks">
+                        <h3 style="color:#475569;margin-bottom:10px;font-size:0.95rem;"><i class="fas fa-user-plus"></i> Add Student</h3>
+                        <div class="form-group"><label>Name</label><input type="text" id="perfName" placeholder="Full name"></div>
+                        <p style="font-size:0.8rem;color:#64748b;margin-bottom:6px;">Marks (0-100):</p>
+                        <div class="grid-3" style="gap:6px;" id="perfMarks">
                             <div class="form-group"><label>Math</label><input type="number" class="perf-mark" min="0" max="100" placeholder="0-100"></div>
                             <div class="form-group"><label>Science</label><input type="number" class="perf-mark" min="0" max="100" placeholder="0-100"></div>
                             <div class="form-group"><label>English</label><input type="number" class="perf-mark" min="0" max="100" placeholder="0-100"></div>
@@ -192,20 +177,18 @@
                         <button class="btn btn-success" onclick="addStudent()"><i class="fas fa-plus"></i> Add Student</button>
                     </div>
                     <div>
-                        <h3 style="color:#475569;margin-bottom:10px;font-size:1rem;"><i class="fas fa-star"></i> Top Student</h3>
+                        <h3 style="color:#475569;margin-bottom:10px;font-size:0.95rem;"><i class="fas fa-star"></i> Top Performer</h3>
                         <div id="perfTopStudent"><p style="color:#94a3b8;">No data yet.</p></div>
-                        <button class="btn btn-primary btn-sm" onclick="showPerfReport()" style="margin-top:10px;"><i class="fas fa-sync"></i> Refresh Report</button>
                     </div>
                 </div>
             </div>
             <div class="card">
-                <h3 style="color:#475569;margin-bottom:10px;font-size:1rem;"><i class="fas fa-table"></i> Performance Report</h3>
+                <div class="toolbar"><h3 style="font-size:0.95rem;"><i class="fas fa-table"></i> Report</h3><button class="btn btn-warning btn-sm" onclick="exportPerfCSV()"><i class="fas fa-file-csv"></i> CSV</button><button class="btn btn-primary btn-sm" onclick="renderPerf()"><i class="fas fa-sync"></i> Refresh</button><button class="btn btn-danger btn-sm" onclick="resetPerformance()"><i class="fas fa-trash"></i> Reset</button></div>
                 <div id="perfReport"><p style="color:#94a3b8;">No students added yet.</p></div>
             </div>
             <div class="card">
-                <h3 style="color:#475569;margin-bottom:10px;font-size:1rem;"><i class="fas fa-chart-pie"></i> Class Statistics</h3>
+                <h3 style="font-size:0.95rem;"><i class="fas fa-chart-pie"></i> Class Statistics</h3>
                 <div id="perfStats"><p style="color:#94a3b8;">No data available.</p></div>
-                <button class="btn btn-danger btn-sm" onclick="resetPerformance()" style="margin-top:10px;"><i class="fas fa-trash"></i> Reset All Data</button>
             </div>
         </div>
     </div>
@@ -225,29 +208,18 @@
             return {
                 parking: { permits: [], revenue: { Student: 0, Staff: 0, Visitor: 0 }, totalRevenue: 0 },
                 library: {
-                    users: { U001: { name: 'John Doe', email: 'john@example.com', fines: 0, fineHistory: [] },
-                             U002: { name: 'Jane Smith', email: 'jane@example.com', fines: 0, fineHistory: [] },
-                             U003: { name: 'Bob Johnson', email: 'bob@example.com', fines: 0, fineHistory: [] } },
-                    books: { B001: { title: 'PHP Programming', category: 'Textbook', available: true, borrowedBy: null, borrowDate: null, expectedReturn: null },
-                             B002: { title: 'Data Structures', category: 'Textbook', available: true, borrowedBy: null, borrowDate: null, expectedReturn: null },
-                             B003: { title: 'IEEE Journal', category: 'Journal', available: true, borrowedBy: null, borrowDate: null, expectedReturn: null },
-                             B004: { title: 'ACM Computing', category: 'Journal', available: true, borrowedBy: null, borrowDate: null, expectedReturn: null },
-                             B005: { title: 'Encyclopedia', category: 'Reference', available: true, borrowedBy: null, borrowDate: null, expectedReturn: null },
-                             B006: { title: 'Dictionary', category: 'Reference', available: true, borrowedBy: null, borrowDate: null, expectedReturn: null } }
+                    users: { U001: { name: 'John Doe', email: 'john@example.com', fines: 0, fineHistory: [] }, U002: { name: 'Jane Smith', email: 'jane@example.com', fines: 0, fineHistory: [] }, U003: { name: 'Bob Johnson', email: 'bob@example.com', fines: 0, fineHistory: [] } },
+                    books: { B001: { title: 'PHP Programming', category: 'Textbook', available: true, borrowedBy: null, borrowDate: null, expectedReturn: null }, B002: { title: 'Data Structures', category: 'Textbook', available: true, borrowedBy: null, borrowDate: null, expectedReturn: null }, B003: { title: 'IEEE Journal', category: 'Journal', available: true, borrowedBy: null, borrowDate: null, expectedReturn: null }, B004: { title: 'ACM Computing', category: 'Journal', available: true, borrowedBy: null, borrowDate: null, expectedReturn: null }, B005: { title: 'Encyclopedia', category: 'Reference', available: true, borrowedBy: null, borrowDate: null, expectedReturn: null }, B006: { title: 'Dictionary', category: 'Reference', available: true, borrowedBy: null, borrowDate: null, expectedReturn: null } }
                 },
-                performance: {
-                    students: {
-                        S001: { name: 'Alice Wonderland', marks: [85, 92, 78, 88, 91, 87] },
-                        S002: { name: 'Bob Builder', marks: [65, 70, 62, 68, 72, 66] },
-                        S003: { name: 'Charlie Brown', marks: [45, 50, 48, 52, 44, 47] },
-                        S004: { name: 'Diana Prince', marks: [95, 98, 94, 96, 97, 95] },
-                        S005: { name: 'Edward Elric', marks: [75, 72, 78, 74, 76, 73] }
-                    }
-                }
-            };
+                performance: { students: { S001: { name: 'Alice Wonderland', marks: [85, 92, 78, 88, 91, 87] }, S002: { name: 'Bob Builder', marks: [65, 70, 62, 68, 72, 66] }, S003: { name: 'Charlie Brown', marks: [45, 50, 48, 52, 44, 47] }, S004: { name: 'Diana Prince', marks: [95, 98, 94, 96, 97, 95] }, S005: { name: 'Edward Elric', marks: [75, 72, 78, 74, 76, 73] } } }
+                };
         }
 
-        function saveData(data) { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+        function saveData(data) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+            const now = new Date();
+            document.getElementById('lastSaved').textContent = 'Last saved: ' + now.toLocaleTimeString();
+        }
 
         function showMsg(area, msg, type) {
             document.getElementById(area).innerHTML = '<div class="alert alert-' + type + '">' + msg + '</div>';
@@ -260,7 +232,7 @@
             document.getElementById('module-' + name).classList.add('active');
             document.querySelector('.tab[data-module="' + name + '"]').classList.add('active');
             if (name === 'parking') renderParking();
-            if (name === 'library') { renderLibrary(); }
+            if (name === 'library') renderLibrary();
             if (name === 'performance') renderPerf();
         }
 
@@ -268,67 +240,88 @@
             tab.addEventListener('click', function() { switchModule(this.dataset.module); });
         });
 
-        function formatDate(d) {
-            return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+        document.getElementById('libDate').value = new Date().toISOString().slice(0, 10);
+
+        function downloadCSV(csv, filename) {
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(a.href);
         }
 
-        function daysBetween(d1, d2) {
-            return Math.floor((d2 - d1) / (1000 * 60 * 60 * 24));
+        function exportParkingCSV() {
+            const data = getData().parking;
+            if (data.permits.length === 0) { showMsg('parkingMsg', 'No permits to export.', 'error'); return; }
+            let csv = 'Permit#,Name,Age,Type,Amount,Date\n';
+            data.permits.forEach(function(p, i) { csv += (i+1) + ',"' + p.name + '",' + p.age + ',' + p.type + ',R' + p.price.toFixed(2) + ',' + p.date + '\n'; });
+            downloadCSV(csv, 'parking-permits.csv');
+            showMsg('parkingMsg', 'CSV exported!', 'success');
         }
 
-        const today = formatDate(new Date());
-        document.addEventListener('DOMContentLoaded', function() {
-            var d = document.getElementById('libDate');
-            if (d) d.value = today;
-            renderParking();
-            renderLibrary();
-            renderPerf();
-        });
-
-        function resetParking() {
-            if (!confirm('Reset all parking data?')) return;
-            var data = getData();
-            data.parking = { permits: [], revenue: { Student: 0, Staff: 0, Visitor: 0 }, totalRevenue: 0 };
-            saveData(data);
-            renderParking();
-            showMsg('parkingMsg', 'Parking data reset.', 'info');
+        function exportLibraryCSV() {
+            const data = getData().library;
+            let csv = 'Book ID,Title,Category,Status,Borrowed By,Expected Return\n';
+            Object.keys(data.books).forEach(function(id) {
+                var b = data.books[id];
+                var status = b.available ? 'Available' : 'Borrowed';
+                csv += id + ',"' + b.title + '",' + b.category + ',' + status + ',' + (b.borrowedBy || '') + ',' + (b.expectedReturn || '') + '\n';
+            });
+            csv += '\nUser ID,Name,Fines\n';
+            Object.keys(data.users).forEach(function(id) {
+                var u = data.users[id];
+                csv += id + ',"' + u.name + '",R' + u.fines.toFixed(2) + '\n';
+            });
+            downloadCSV(csv, 'library-data.csv');
+            showMsg('libraryMsg', 'CSV exported!', 'success');
         }
 
-        function resetLibrary() {
-            if (!confirm('Reset all library data?')) return;
-            var data = getData();
-            data.library.books = JSON.parse(JSON.stringify(getData().library.books));
-            Object.keys(data.library.users).forEach(function(k) { data.library.users[k].fines = 0; data.library.users[k].fineHistory = []; });
-            Object.keys(data.library.books).forEach(function(k) { data.library.books[k].available = true; data.library.books[k].borrowedBy = null; data.library.books[k].borrowDate = null; data.library.books[k].expectedReturn = null; });
-            saveData(data);
-            renderLibrary();
-            showMsg('libraryMsg', 'Library data reset.', 'info');
+        function exportPerfCSV() {
+            const data = getData().performance;
+            const ids = Object.keys(data.students);
+            if (ids.length === 0) { showMsg('perfMsg', 'No students to export.', 'error'); return; }
+            let csv = 'ID,Name,' + SUBJECTS.join(',') + ',Average,Result\n';
+            ids.forEach(function(id) {
+                var s = data.students[id];
+                var avg = s.marks.reduce(function(a,b) { return a + b; }, 0) / s.marks.length;
+                csv += id + ',"' + s.name + '",' + s.marks.join(',') + ',' + avg.toFixed(2) + ',' + (avg >= 75 ? 'Distinction' : avg >= 50 ? 'Pass' : 'Fail') + '\n';
+            });
+            downloadCSV(csv, 'performance-report.csv');
+            showMsg('perfMsg', 'CSV exported!', 'success');
         }
 
-        function resetPerformance() {
-            if (!confirm('Reset all performance data to defaults?')) return;
-            var data = getData();
-            data.performance = JSON.parse(JSON.stringify(getData().performance));
-            saveData(data);
-            renderPerf();
-            showMsg('perfMsg', 'Performance data reset to defaults.', 'info');
+        function exportAllCSV() { exportParkingCSV(); exportLibraryCSV(); exportPerfCSV(); showMsg(null, null, null); }
+
+        function resetAllData() {
+            if (!confirm('Reset ALL data for all modules? This cannot be undone.')) return;
+            localStorage.removeItem(STORAGE_KEY);
+            renderParking(); renderLibrary(); renderPerf();
+            document.getElementById('libraryBooks').innerHTML = ''; document.getElementById('libraryUsers').innerHTML = ''; document.getElementById('userSummary').innerHTML = '';
+            document.getElementById('perfReport').innerHTML = '<p style="color:#94a3b8;">No students added yet.</p>';
+            document.getElementById('perfStats').innerHTML = '<p style="color:#94a3b8;">No data available.</p>';
+            document.getElementById('perfTopStudent').innerHTML = '<p style="color:#94a3b8;">No data yet.</p>';
+            document.getElementById('parkingTable').innerHTML = '<p style="color:#94a3b8;">No permits issued yet.</p>';
+            document.getElementById('parkTotal').textContent = '0 / 100';
+            document.getElementById('parkRevenue').textContent = 'R0.00';
+            saveData(getData());
         }
 
         function issuePermit() {
             var name = document.getElementById('parkName').value.trim();
             var age = parseInt(document.getElementById('parkAge').value);
             var type = document.getElementById('parkType').value;
-            if (!name) { showMsg('parkingMsg', 'Please enter applicant name.', 'error'); return; }
-            if (!age || age < 18) { showMsg('parkingMsg', 'Applicant must be 18 or older.', 'error'); return; }
+            if (!name) { showMsg('parkingMsg', 'Enter applicant name.', 'error'); return; }
+            if (!age || age < 18) { showMsg('parkingMsg', 'Applicant must be 18+.', 'error'); return; }
             var data = getData();
-            if (data.parking.permits.length >= MAX_PARKING) { showMsg('parkingMsg', 'Parking capacity reached (100 permits).', 'error'); return; }
+            if (data.parking.permits.length >= MAX_PARKING) { showMsg('parkingMsg', 'Capacity reached (100 permits).', 'error'); return; }
             var price = PARK_PRICES[type];
-            data.parking.permits.push({ name: name, age: age, type: type, price: price, date: today });
+            data.parking.permits.push({ name: name, age: age, type: type, price: price, date: new Date().toISOString().slice(0, 10) });
             data.parking.revenue[type] += price;
             data.parking.totalRevenue += price;
             saveData(data);
             renderParking();
-            showMsg('parkingMsg', 'Permit issued to ' + name + ' (' + type + ') â€” R' + price, 'success');
+            showMsg('parkingMsg', 'Permit issued to ' + name + ' (' + type + ') &mdash; R' + price, 'success');
             document.getElementById('parkName').value = '';
             document.getElementById('parkAge').value = '';
         }
@@ -340,30 +333,33 @@
             var table = document.getElementById('parkingTable');
             if (data.permits.length === 0) { table.innerHTML = '<p style="color:#94a3b8;">No permits issued yet.</p>'; return; }
             var h = '<table><thead><tr><th>#</th><th>Name</th><th>Age</th><th>Type</th><th>Amount</th><th>Date</th></tr></thead><tbody>';
-            data.permits.forEach(function(p, i) {
-                h += '<tr><td>' + (i+1) + '</td><td>' + p.name + '</td><td>' + p.age + '</td><td>' + p.type + '</td><td>R' + p.price.toFixed(2) + '</td><td>' + p.date + '</td></tr>';
-            });
+            data.permits.forEach(function(p, i) { h += '<tr><td>' + (i+1) + '</td><td>' + p.name + '</td><td>' + p.age + '</td><td>' + p.type + '</td><td>R' + p.price.toFixed(2) + '</td><td>' + p.date + '</td></tr>'; });
             h += '</tbody></table>';
             table.innerHTML = h;
+        }
+
+        function resetParking() {
+            if (!confirm('Reset all parking data?')) return;
+            var data = getData();
+            data.parking = { permits: [], revenue: { Student: 0, Staff: 0, Visitor: 0 }, totalRevenue: 0 };
+            saveData(data);
+            renderParking();
+            showMsg('parkingMsg', 'Parking data reset.', 'info');
         }
 
         function borrowBook() {
             var userId = document.getElementById('libUser').value;
             var bookId = document.getElementById('libBook').value;
             var dateStr = document.getElementById('libDate').value;
-            if (!dateStr) { showMsg('libraryMsg', 'Please select a date.', 'error'); return; }
+            if (!dateStr) { showMsg('libraryMsg', 'Select a date.', 'error'); return; }
             var data = getData();
             var user = data.library.users[userId];
             var book = data.library.books[bookId];
-            if (!book.available) { showMsg('libraryMsg', 'Book "' + book.title + '" is already borrowed.', 'error'); return; }
-            if (user.fines >= FINE_THRESHOLD) { showMsg('libraryMsg', 'User has outstanding fines of R' + user.fines.toFixed(2) + '. Cannot borrow.', 'error'); return; }
+            if (!book.available) { showMsg('libraryMsg', '"' + book.title + '" is already borrowed.', 'error'); return; }
+            if (user.fines >= FINE_THRESHOLD) { showMsg('libraryMsg', user.name + ' has R' + user.fines.toFixed(2) + ' in fines. Clear fines first.', 'error'); return; }
             var borrowDate = new Date(dateStr);
-            var expected = new Date(borrowDate);
-            expected.setDate(expected.getDate() + MAX_BORROW_DAYS);
-            book.available = false;
-            book.borrowedBy = userId;
-            book.borrowDate = dateStr;
-            book.expectedReturn = formatDate(expected);
+            var expected = new Date(borrowDate); expected.setDate(expected.getDate() + MAX_BORROW_DAYS);
+            book.available = false; book.borrowedBy = userId; book.borrowDate = dateStr; book.expectedReturn = expected.toISOString().slice(0, 10);
             saveData(data);
             renderLibrary();
             showMsg('libraryMsg', '"' + book.title + '" borrowed by ' + user.name + '. Return by: ' + book.expectedReturn, 'success');
@@ -373,32 +369,23 @@
             var userId = document.getElementById('libUser').value;
             var bookId = document.getElementById('libBook').value;
             var dateStr = document.getElementById('libDate').value;
-            if (!dateStr) { showMsg('libraryMsg', 'Please select a date.', 'error'); return; }
+            if (!dateStr) { showMsg('libraryMsg', 'Select a date.', 'error'); return; }
             var data = getData();
             var book = data.library.books[bookId];
             var user = data.library.users[userId];
-            if (book.available) { showMsg('libraryMsg', 'Book "' + book.title + '" is not currently borrowed.', 'error'); return; }
-            if (book.borrowedBy !== userId) { showMsg('libraryMsg', 'This book was not borrowed by ' + user.name + '.', 'error'); return; }
+            if (book.available) { showMsg('libraryMsg', '"' + book.title + '" is not borrowed.', 'error'); return; }
+            if (book.borrowedBy !== userId) { showMsg('libraryMsg', 'Not borrowed by ' + user.name + '.', 'error'); return; }
             var borrowDate = new Date(book.borrowDate);
             var returnDate = new Date(dateStr);
-            var days = daysBetween(borrowDate, returnDate);
+            var days = Math.floor((returnDate - borrowDate) / (1000*60*60*24));
             var lateDays = Math.max(0, days - MAX_BORROW_DAYS);
             var fine = lateDays * BOOK_RATES[book.category];
-            var msg = '';
-            if (fine > 0) {
-                user.fines += fine;
-                user.fineHistory.push({ book: book.title, fine: fine, date: dateStr, daysLate: lateDays });
-                msg = 'Late return! Fine: R' + fine.toFixed(2) + ' (Rate: R' + BOOK_RATES[book.category] + '/day, ' + lateDays + ' days late)';
-            } else {
-                msg = 'Book returned on time. No fine.';
-            }
-            book.available = true;
-            book.borrowedBy = null;
-            book.borrowDate = null;
-            book.expectedReturn = null;
+            book.available = true; book.borrowedBy = null; book.borrowDate = null; book.expectedReturn = null;
+            var msg;
+            if (fine > 0) { user.fines += fine; user.fineHistory.push({ book: book.title, fine: fine, date: dateStr, daysLate: lateDays }); msg = 'Late! Fine: R' + fine.toFixed(2); } else { msg = 'Returned on time.'; }
             saveData(data);
             renderLibrary();
-            showMsg('libraryMsg', '"' + book.title + '" returned by ' + user.name + '. ' + msg, fine > 0 ? 'error' : 'success');
+            showMsg('libraryMsg', '"' + book.title + '" returned. ' + msg, fine > 0 ? 'error' : 'success');
         }
 
         function showUserSummary() {
@@ -406,61 +393,49 @@
             var data = getData();
             var user = data.library.users[userId];
             var borrowed = [];
-            Object.keys(data.library.books).forEach(function(id) {
-                var b = data.library.books[id];
-                if (!b.available && b.borrowedBy === userId) borrowed.push({ id: id, title: b.title, category: b.category, expected: b.expectedReturn });
-            });
-            var h = '<div class="card" style="margin-top:10px;padding:12px;">';
-            h += '<p><strong>' + user.name + '</strong> (' + userId + ')</p>';
-            h += '<p>Outstanding Fines: <strong>R' + user.fines.toFixed(2) + '</strong></p>';
-            h += '<p>Borrowed Books: <strong>' + borrowed.length + '</strong></p>';
-            if (borrowed.length > 0) {
-                h += '<ul style="margin-top:5px;padding-left:20px;">';
-                borrowed.forEach(function(b) { h += '<li>' + b.title + ' (' + b.category + ') â€” Return by: ' + b.expected + '</li>'; });
-                h += '</ul>';
-            }
-            if (user.fineHistory.length > 0) {
-                h += '<p style="margin-top:8px;"><strong>Fine History:</strong></p><ul style="padding-left:20px;">';
-                user.fineHistory.forEach(function(f) { h += '<li>' + f.book + ': R' + f.fine.toFixed(2) + ' (' + f.date + ')</li>'; });
-                h += '</ul>';
-            }
+            Object.keys(data.library.books).forEach(function(id) { var b = data.library.books[id]; if (!b.available && b.borrowedBy === userId) borrowed.push({ title: b.title, expected: b.expectedReturn }); });
+            var h = '<div style="background:#f8fafc;border-radius:6px;padding:12px;margin-top:10px;font-size:0.85rem;">';
+            h += '<p><strong>' + user.name + '</strong></p><p>Fines: <strong>R' + user.fines.toFixed(2) + '</strong> &bull; Borrowed: <strong>' + borrowed.length + '</strong></p>';
+            if (borrowed.length > 0) { h += '<ul style="padding-left:18px;margin-top:5px;">'; borrowed.forEach(function(b) { h += '<li>' + b.title + ' &mdash; due ' + b.expected + '</li>'; }); h += '</ul>'; }
+            if (user.fineHistory.length > 0) { h += '<p style="margin-top:6px;"><strong>Fine History:</strong></p><ul style="padding-left:18px;">'; user.fineHistory.forEach(function(f) { h += '<li>' + f.book + ': R' + f.fine.toFixed(2) + '</li>'; }); h += '</ul>'; }
             h += '</div>';
             document.getElementById('userSummary').innerHTML = h;
         }
 
         function renderLibrary() {
             var data = getData();
-            var booksHtml = '<table><thead><tr><th>ID</th><th>Title</th><th>Category</th><th>Status</th></tr></thead><tbody>';
+            var bh = '<table><thead><tr><th>ID</th><th>Title</th><th>Category</th><th>Status</th></tr></thead><tbody>';
             Object.keys(data.library.books).forEach(function(id) {
                 var b = data.library.books[id];
-                var status = b.available ? '<span class="badge badge-success">Available</span>' : '<span class="badge badge-warning">Borrowed by ' + b.borrowedBy + '</span>';
-                booksHtml += '<tr><td>' + id + '</td><td>' + b.title + '</td><td>' + b.category + '</td><td>' + status + '</td></tr>';
+                var status = b.available ? '<span class="badge badge-success">Available</span>' : '<span class="badge badge-warning">With ' + b.borrowedBy + '</span>';
+                bh += '<tr><td>' + id + '</td><td>' + b.title + '</td><td>' + b.category + '</td><td>' + status + '</td></tr>';
             });
-            booksHtml += '</tbody></table>';
-            document.getElementById('libraryBooks').innerHTML = booksHtml;
+            bh += '</tbody></table>';
+            document.getElementById('libraryBooks').innerHTML = bh;
 
-            var usersHtml = '<table><thead><tr><th>ID</th><th>Name</th><th>Fines</th></tr></thead><tbody>';
+            var uh = '<table><thead><tr><th>ID</th><th>Name</th><th>Fines</th></tr></thead><tbody>';
             Object.keys(data.library.users).forEach(function(id) {
                 var u = data.library.users[id];
-                var fineClass = u.fines >= FINE_THRESHOLD ? 'badge-danger' : (u.fines > 0 ? 'badge-warning' : 'badge-success');
-                usersHtml += '<tr><td>' + id + '</td><td>' + u.name + '</td><td><span class="badge ' + fineClass + '">R' + u.fines.toFixed(2) + '</span></td></tr>';
+                var fc = u.fines >= FINE_THRESHOLD ? 'badge-danger' : (u.fines > 0 ? 'badge-warning' : 'badge-success');
+                uh += '<tr><td>' + id + '</td><td>' + u.name + '</td><td><span class="badge ' + fc + '">R' + u.fines.toFixed(2) + '</span></td></tr>';
             });
-            usersHtml += '</tbody></table>';
-            document.getElementById('libraryUsers').innerHTML = usersHtml;
+            uh += '</tbody></table>';
+            document.getElementById('libraryUsers').innerHTML = uh;
             document.getElementById('userSummary').innerHTML = '';
+        }
+
+        function resetLibrary() {
+            if (!confirm('Reset all library data?')) return;
+            localStorage.removeItem(STORAGE_KEY);
+            renderLibrary();
+            showMsg('libraryMsg', 'Library data reset.', 'info');
         }
 
         function calcAvg(marks) { return marks.reduce(function(a,b) { return a + b; }, 0) / marks.length; }
 
-        function determineResult(avg) {
-            if (avg >= 75) return { status: 'Distinction', cls: 'badge-success' };
-            if (avg >= 50) return { status: 'Pass', cls: 'badge-info' };
-            return { status: 'Fail', cls: 'badge-danger' };
-        }
-
         function addStudent() {
             var name = document.getElementById('perfName').value.trim();
-            if (!name) { showMsg('perfMsg', 'Please enter student name.', 'error'); return; }
+            if (!name) { showMsg('perfMsg', 'Enter student name.', 'error'); return; }
             var markInputs = document.querySelectorAll('.perf-mark');
             var marks = [];
             var valid = true;
@@ -468,69 +443,58 @@
                 var v = parseFloat(inp.value);
                 if (isNaN(v) || v < 0 || v > 100) { valid = false; } else { marks.push(v); }
             });
-            if (!valid || marks.length !== 6) { showMsg('perfMsg', 'Please enter valid marks (0-100) for all 6 subjects.', 'error'); return; }
+            if (!valid || marks.length !== 6) { showMsg('perfMsg', 'Enter valid marks (0-100) for all subjects.', 'error'); return; }
             var data = getData();
             var count = Object.keys(data.performance.students).length;
             var newId = 'S' + String(count + 1).padStart(3, '0');
             data.performance.students[newId] = { name: name, marks: marks };
             saveData(data);
             renderPerf();
-            showMsg('perfMsg', 'Student "' + name + '" added successfully! ID: ' + newId, 'success');
+            showMsg('perfMsg', name + ' added (ID: ' + newId + ').', 'success');
             document.getElementById('perfName').value = '';
             markInputs.forEach(function(inp) { inp.value = ''; });
         }
 
-        function showPerfReport() { renderPerf(); }
-
         function renderPerf() {
-            var data = getData().performance;
-            var students = data.students;
+            var students = getData().performance.students;
             var ids = Object.keys(students);
             if (ids.length === 0) {
-                document.getElementById('perfReport').innerHTML = '<p style="color:#94a3b8;">No students added yet.</p>';
-                document.getElementById('perfStats').innerHTML = '<p style="color:#94a3b8;">No data available.</p>';
+                document.getElementById('perfReport').innerHTML = '<p style="color:#94a3b8;">No students added.</p>';
+                document.getElementById('perfStats').innerHTML = '<p style="color:#94a3b8;">No data.</p>';
                 document.getElementById('perfTopStudent').innerHTML = '<p style="color:#94a3b8;">No data yet.</p>';
                 return;
             }
             var h = '<table><thead><tr><th>ID</th><th>Name</th>';
             SUBJECTS.forEach(function(s) { h += '<th>' + s + '</th>'; });
-            h += '<th>Average</th><th>Result</th></tr></thead><tbody>';
-            var classTotal = 0;
-            var topStudent = null, topAvg = 0;
-            var dists = 0, passes = 0, fails = 0;
+            h += '<th>Avg</th><th>Result</th></tr></thead><tbody>';
+            var classTotal = 0; var topStudent = null; var topAvg = 0; var dists = 0; var passes = 0; var fails = 0;
             ids.forEach(function(id) {
                 var s = students[id];
                 var avg = calcAvg(s.marks);
-                var result = determineResult(avg);
                 classTotal += avg;
                 if (avg > topAvg) { topAvg = avg; topStudent = { id: id, name: s.name, avg: avg }; }
-                if (result.status === 'Distinction') dists++;
-                else if (result.status === 'Pass') passes++;
-                else fails++;
+                if (avg >= 75) dists++; else if (avg >= 50) passes++; else fails++;
                 h += '<tr><td>' + id + '</td><td>' + s.name + '</td>';
-                s.marks.forEach(function(m) {
-                    var cls = m >= 50 ? '' : ' style="color:#ef4444;"';
-                    h += '<td' + cls + '>' + m + '</td>';
-                });
-                h += '<td><strong>' + avg.toFixed(2) + '</strong></td><td><span class="badge ' + result.cls + '">' + result.status + '</span></td></tr>';
+                s.marks.forEach(function(m) { h += '<td' + (m < 50 ? ' style="color:#ef4444;"' : '') + '>' + m + '</td>'; });
+                var r = avg >= 75 ? 'Distinction' : avg >= 50 ? 'Pass' : 'Fail';
+                var rc = avg >= 75 ? 'badge-success' : avg >= 50 ? 'badge-info' : 'badge-danger';
+                h += '<td><strong>' + avg.toFixed(2) + '</strong></td><td><span class="badge ' + rc + '">' + r + '</span></td></tr>';
             });
             h += '</tbody></table>';
             document.getElementById('perfReport').innerHTML = h;
-
-            var classAvg = classTotal / ids.length;
-            var statsHtml = '<div class="grid-3">';
-            statsHtml += '<div class="stat-card"><div class="value">' + classAvg.toFixed(2) + '</div><div class="label">Class Average</div></div>';
-            statsHtml += '<div class="stat-card"><div class="value">' + dists + '</div><div class="label">Distinctions</div></div>';
-            statsHtml += '<div class="stat-card"><div class="value">' + passes + '</div><div class="label">Passes</div></div>';
-            statsHtml += '<div class="stat-card"><div class="value">' + fails + '</div><div class="label">Fails</div></div>';
-            statsHtml += '<div class="stat-card" style="grid-column:span 2;"><div class="value" style="font-size:1.2rem;">' + topStudent.name + ' (' + topAvg.toFixed(2) + ')</div><div class="label">Top Performer</div></div>';
-            statsHtml += '</div>';
-            document.getElementById('perfStats').innerHTML = statsHtml;
-
-            document.getElementById('perfTopStudent').innerHTML = '<div class="stat-card"><div class="value" style="font-size:1.2rem;color:#10b981;">' + topStudent.name + '</div><div class="label">Average: ' + topAvg.toFixed(2) + '% â€” ' + determineResult(topAvg).status + '</div></div>';
+            var ca = classTotal / ids.length;
+            document.getElementById('perfStats').innerHTML = '<div class="grid-3"><div class="stat-card"><div class="value">' + ca.toFixed(2) + '</div><div class="label">Class Average</div></div><div class="stat-card"><div class="value">' + dists + '</div><div class="label">Distinctions</div></div><div class="stat-card"><div class="value">' + passes + '</div><div class="label">Passes</div></div><div class="stat-card"><div class="value">' + fails + '</div><div class="label">Fails</div></div><div class="stat-card" style="grid-column:span 2;"><div class="value" style="font-size:1rem;">' + topStudent.name + ' (' + topAvg.toFixed(2) + ')</div><div class="label">Top Performer</div></div></div>';
+            document.getElementById('perfTopStudent').innerHTML = '<div class="stat-card"><div class="value" style="font-size:1.1rem;color:#10b981;">' + topStudent.name + '</div><div class="label">Average: ' + topAvg.toFixed(2) + '%</div></div>';
         }
 
-        switchModule('menu');
+        function resetPerformance() {
+            if (!confirm('Reset performance data to defaults?')) return;
+            localStorage.removeItem(STORAGE_KEY);
+            renderPerf();
+            showMsg('perfMsg', 'Reset to default data.', 'info');
+        }
+
+        renderParking(); renderLibrary(); renderPerf();
     </script>
 </body>
 </html>
